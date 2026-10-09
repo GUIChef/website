@@ -19,3 +19,24 @@
     border: none;
     padding: 0;
 }
+
+.console {
+  background-color: black;
+  color:azure;
+  font-family: monospace;
+  font-weight: bold;
+  margin: 20px;
+}
+
+.cursor {
+  animation: blink 1s steps(1) infinite;
+  position: relative;
+  left: 0ch;
+  top: 0ch;
+}
+
+@keyframes blink {
+  50% {
+      opacity: 0;
+  }
+}
