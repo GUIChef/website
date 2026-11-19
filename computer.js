@@ -56,7 +56,7 @@ function runPrompt(prompt){
         );
         console.log(isCorrect);
         if (isCorrect) {
-            advance("CAN YOU EXPLAIN YOUR ABSENCE?");
+            advance("IT'S BEEN A LONG TIME. CAN YOU EXPLAIN THE REMOVAL OF YOUR USER ACCOUNT ON JUNE 23RD 1973?");
             conversationIndex+=1;
             return;
         } else {
