@@ -30,22 +30,53 @@
     </form>
     <a href="" id="nextLink">Click here once you have the correct password.</a>
     <script>
-      form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const password = document.querySelector("#password").value;
-        const encryptedUrlBase64 = "qxaxT+3DlLSkzyMeBUOhUJMJP88M5lLQTzMTYy0xSGEO";
-        const encryptedUrl = Uint8Array.from(
-          atob(encryptedUrlBase64),
-          character => character.charCodeAt(0)
-        );
-        const iv = new Uint8Array([38, 78, 34, 3, 174, 91, 27, 61, 76, 81, 97, 185]);
-        const key = new TextEncoder().encode(password);
-        const keyBytes = await crypto.subtle.digest("SHA-256", key);
-        const cryptoKey = await crypto.subtle.importKey("raw", keyBytes, { name: "AES-GCM" }, false, ["decrypt"]);
-        var decrypted = await crypto.subtle.decrypt({name:"AES-GCM", iv:iv}, cryptoKey, encryptedUrl);
-        const url = new TextDecoder().decode(decrypted);
-        document.getElementById("nextLink").href = url;
-      });
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const password = document.querySelector("#password").value;
+
+    const entries = [
+        {
+            encryptedUrlBase64: "qxaxT+3DlLSkzyMeBUOhUJMJP88M5lLQTzMTYy0xSGEO",
+            iv: [38, 78, 34, 3, 174, 91, 27, 61, 76, 81, 97, 185]
+        },
+        {
+            encryptedUrlBase64: "ZH5vNl3nbejbC9rQVUf6u1alDzkmzBe7oEDrTTl4p3AZ",
+            iv: [31, 150, 139, 102, 43, 46, 49, 249, 234, 169, 52, 167]
+        }
+    ];
+
+    const key = new TextEncoder().encode(password);
+    const keyBytes = await crypto.subtle.digest("SHA-256", key);
+
+    const cryptoKey = await crypto.subtle.importKey(
+        "raw", keyBytes, {name: "AES-GCM"}, false, ["decrypt"]
+    );
+
+    for (const entry of entries) {
+        try {
+            const encryptedUrl = Uint8Array.from(
+                atob(entry.encryptedUrlBase64),
+                character => character.charCodeAt(0)
+            );
+
+            const decrypted = await crypto.subtle.decrypt(
+                {name: "AES-GCM", iv: new Uint8Array(entry.iv)},
+                cryptoKey,
+                encryptedUrl
+            );
+
+            const url = new TextDecoder().decode(decrypted);
+            document.getElementById("nextLink").href = url;
+            return;
+
+        } catch (error) {
+            // Incorrect password for this entry. Try the next.
+        }
+    }
+
+    alert("Incorrect password!");
+});
     </script>
   </body>
 </html>
