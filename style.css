@@ -40,3 +40,7 @@
       opacity: 0;
   }
 }
+
+.fishTank {
+  border: 5px solid black;
+}
