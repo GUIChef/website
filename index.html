@@ -19,14 +19,13 @@
       Did you know there's a second page?<br>
       It's hidden <a href="pages/page2.html" title="Not really lol." class="hiddenLink">somewhere</a>.
     </p>
-    <button class=cleanClick id="microwaveButton" onclick="microwaveOpen()">
+    <button class=cleanClick id="microwaveButton" onclick="microwaveOpen();">
       <img id="microwave" src="images/microwave.png" alt="This is a microwave." title="This is a microwave.">
     </button>
     <br>
     <a href="articles/articles.html">
       <img src="images/bookshelf.png" alt="This is a bookshelf. Click to read" Title="Click to read.">
     </a>
-
     <h3>Table:</h3>
     <table border="3" style="color:wheat; background-color:chocolate">
       <tr align="center" style="height:70px">
@@ -129,5 +128,8 @@
         <td></td>
       </tr>
     </table>
+    <button class=cleanClick id="fridgeButton" onclick="doFridge(event, fridgeState);">
+      <img id="fridge" src="images/fridge.png" alt="This is a fridge." title="This is a fridge.">
+    </button>
   </body>
 </html>
