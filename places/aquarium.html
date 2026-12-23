@@ -13,9 +13,42 @@
   <body>
     <h1>Welcome to the Aquarium!</h1>
     <hr>
-    <h3>Fishies:</h3>
-    <p>
-        <canvas class="fishTank" id="normalFish" width="600" height="350"></canvas>
-    </p>
+    <h2>Fishies:</h2>
+    <div class="normalFish">
+
+      <div class="fishTank">
+        <canvas id="normalFishTank" width="600" height="350"></canvas>
+      </div>
+
+      <div class="fishMenu">
+        <h3>Fish Stats:</h3>
+        <p>
+          Fish ID: <span id="displayFishID"></span>
+        </p>
+        <p>
+          Speed: <span id="displayFishSpeed"></span>
+        </p>
+        <p>
+          Fish:
+        </p>
+        <canvas class="fishTank" id="displayFish" width="225" height="100"></canvas>
+        <br>
+        <button type="button" onclick="displayLastFishStats()">Last Fish</button>
+        <button type="button" onclick="displayNextFishStats()">Next Fish</button>
+      </div>
+
+      <div class="fishMenu">
+        <h3>Marriage:</h3>
+        <p>
+          Bride ID: <input type="number" min="0" id="displayBrideID" value="0"></input>
+        </p>
+        <p>
+          Groom ID: <input type="number" min="0" id="displayGroomID" value="1"></input>
+        </p>
+        <canvas class="fishTank" id="church" width="400" height="100"></canvas>
+        <button type="button" onclick="birth(document.getElementById('displayBrideID').valueAsNumber,document.getElementById('displayGroomID').valueAsNumber)">Ship!</button>
+      </div>
+
+    </div>
   </body>
 </html>
