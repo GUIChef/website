@@ -13,8 +13,34 @@
   <body>
     <h1>Welcome to the Aquarium!</h1>
     <hr>
+    <h2>Market:</h2>
+    <div class="section">
+      <div class="fishMenu">
+        <h3>Sell Fish</h3>
+        <p>
+          Fish ID: <span id="displaySaleFishID"></span>
+        </p>
+        <p>
+          Value: $<span id="displayFishPrice"></span>
+        </p>
+        <p>
+          Fish:
+        </p>
+        <canvas class="fishTank" id="sellFish" width="225" height="100"></canvas>
+        <br>
+        <button type="button" onclick="currentSaleFish=displayLastFishStats(sellctx,currentSaleFish)">Last Fish</button>
+        <button type="button" onclick="currentSaleFish=displayNextFishStats(sellctx,currentSaleFish)">Next Fish</button>
+        <button type="button" onclick="sell(currentSaleFish)">Sell</button>
+      </div>
+      <div class="fishMenu">
+        <h3>Purchase:</h3>
+        <p>
+          Monies: <span id="balance"></span>
+        </p>
+      </div>
+    </div>
     <h2>Fishies:</h2>
-    <div class="normalFish">
+    <div class="section normalFish">
 
       <div class="fishTank">
         <canvas id="normalFishTank" width="600" height="350"></canvas>
@@ -29,21 +55,30 @@
           Speed: <span id="displayFishSpeed"></span>
         </p>
         <p>
+          Value: $<span id="displayFishPriceStat"></span>
+        </p>
+        <p>
           Fish:
         </p>
         <canvas class="fishTank" id="displayFish" width="225" height="100"></canvas>
         <br>
-        <button type="button" onclick="displayLastFishStats()">Last Fish</button>
-        <button type="button" onclick="displayNextFishStats()">Next Fish</button>
+        <button type="button" onclick="currentShownFish=displayLastFishStats();">Last Fish</button>
+        <button type="button" onclick="currentShownFish=displayNextFishStats();">Next Fish</button>
       </div>
 
       <div class="fishMenu">
         <h3>Marriage:</h3>
         <p>
+          Cost: $5.00
+        </p>
+        <p>
           Bride ID: <input type="number" min="0" id="displayBrideID" value="0"></input>
         </p>
         <p>
           Groom ID: <input type="number" min="0" id="displayGroomID" value="1"></input>
+        </p>
+        <p>
+          Monies: <span id="balanceAtChurch"></span>
         </p>
         <canvas class="fishTank" id="church" width="400" height="100"></canvas>
         <button type="button" onclick="birth(document.getElementById('displayBrideID').valueAsNumber,document.getElementById('displayGroomID').valueAsNumber)">Ship!</button>

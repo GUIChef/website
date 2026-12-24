@@ -2,6 +2,7 @@ var c = document.getElementById("normalFishTank");
 var ctx = c.getContext("2d");
 var statctx=document.getElementById("displayFish").getContext("2d");
 var churchctx=document.getElementById("church").getContext("2d");
+var sellctx=document.getElementById("sellFish").getContext("2d");
 var fishes = [];
 var fishIndex=0;
 var fishXYOB=[];
@@ -11,6 +12,8 @@ var mouseY = 0;
 var shownFishID=0;
 var shownFishSpeed=0;
 var currentShownFish=0;
+var currentSaleFish=0;
+var dollars=10;
 
 //creates the mouseX and mouseY variables
 c.addEventListener("mousemove", (event) => {
@@ -21,8 +24,6 @@ c.addEventListener("mousemove", (event) => {
 
 //Draws a fish from all parameters 
 function drawFish(x,y,bodyColor, tailColor, eyeColor, bodySize, tailSize, fishOrientation=1, place=ctx){
-
-    
 
     //body
     place.fillStyle=bodyColor;
@@ -43,12 +44,12 @@ function drawFish(x,y,bodyColor, tailColor, eyeColor, bodySize, tailSize, fishOr
     //eye
     place.fillStyle="white";
     place.beginPath();
-    place.arc(x+bodySize*10*fishOrientation,y-bodySize*5,5,0,2*Math.PI);
+    place.arc(x+bodySize*10*fishOrientation,y-bodySize*5,6,0,2*Math.PI);
     place.fill();
 
     place.fillStyle = eyeColor;
     place.beginPath();
-    place.arc(x+bodySize*10*fishOrientation,y-bodySize*5,3,0,2*Math.PI);
+    place.arc(x+bodySize*10*fishOrientation,y-bodySize*5,5,0,2*Math.PI);
     place.fill();
 
     place.fillStyle = "black";
@@ -59,41 +60,44 @@ function drawFish(x,y,bodyColor, tailColor, eyeColor, bodySize, tailSize, fishOr
 
 //Draws a specific fish at random position and orientation or
 //draws a random fish if none is specified does not create new fish in list
-function drawFishRNG(fish){
+function drawFishRNG(fish, place=ctx){
 
     const x=Math.floor(Math.random()*501+50);
     const y=Math.floor(Math.random()*301+25);
     const fishOrientation=Math.floor((Math.random()*2))*2-1;
 
     if (fish===undefined){
-        const bodyRed=Math.floor(Math.random()*16)*17;
-        const bodyGreen=Math.floor(Math.random()*16)*17;
-        const bodyBlue=Math.floor(Math.random()*16)*17;
+        const bodyRed=Math.floor(Math.random()*6)*51;
+        const bodyGreen=Math.floor(Math.random()*6)*51;
+        const bodyBlue=Math.floor(Math.random()*6)*51;
         const bodyColor=`rgb(${bodyRed},${bodyGreen},${bodyBlue})`;
     
-        const tailRed=Math.floor(Math.random()*16)*17;
-        const tailGreen=Math.floor(Math.random()*16)*17;
-        const tailBlue=Math.floor(Math.random()*16)*17;
+        const tailRed=Math.floor(Math.random()*6)*51;
+        const tailGreen=Math.floor(Math.random()*6)*51;
+        const tailBlue=Math.floor(Math.random()*6)*51;
         const tailColor=`rgb(${tailRed},${tailGreen},${tailBlue})`;
     
-        const eyeRed=Math.floor(Math.random()*16)*17;
-        const eyeGreen=Math.floor(Math.random()*16)*17;
-        const eyeBlue=Math.floor(Math.random()*16)*17;
+        const eyeRed=Math.floor(Math.random()*6)*51;
+        const eyeGreen=Math.floor(Math.random()*6)*51;
+        const eyeBlue=Math.floor(Math.random()*6)*51;
         const eyeColor=`rgb(${eyeRed},${eyeGreen},${eyeBlue})`;
     
         const bodySize=Math.floor(Math.random()*3+1);
         const tailSize=Math.floor(Math.random()*3+1);
 
-        drawFish(x,y,bodyColor,tailColor,eyeColor,bodySize,tailSize,fishOrientation);
+        drawFish(x,y,bodyColor,tailColor,eyeColor,bodySize,tailSize,fishOrientation, place);
     } else {
-        drawFish(x,y,...fish.slice(0,5),fishOrientation);
+        drawFish(x,y,...fish.slice(0,5),fishOrientation, fish[9]);
     }; 
 }
 
 //Creates a fish and adds to list
 function createFish(bodyColor, tailColor, eyeColor, bodySize, tailSize){
     const colorBonus=racism(...getRGB(bodyColor))+racism(...getRGB(tailColor))+racism(...getRGB(eyeColor));
-    const speed=(3+tailSize-bodySize)*colorBonus;
+    let speed=(3+tailSize-bodySize)*colorBonus;
+    if (colorBonus==0){
+        speed=16;
+    };
     fishes[fishIndex]=[ bodyColor, tailColor, eyeColor, bodySize, tailSize, speed];
     fishIndex+=1;
 }
@@ -101,28 +105,25 @@ function createFish(bodyColor, tailColor, eyeColor, bodySize, tailSize){
 //Creates a random fish and ads to list
 function createFishRNG(){
 
-    const bodyRed=Math.floor(Math.random()*16)*17;
-    const bodyGreen=Math.floor(Math.random()*16)*17;
-    const bodyBlue=Math.floor(Math.random()*16)*17;
+    const bodyRed=Math.floor(Math.random()*6)*51;
+    const bodyGreen=Math.floor(Math.random()*6)*51;
+    const bodyBlue=Math.floor(Math.random()*6)*51;
     const bodyColor=`rgb(${bodyRed},${bodyGreen},${bodyBlue})`;
 
-    const tailRed=Math.floor(Math.random()*16)*17;
-    const tailGreen=Math.floor(Math.random()*16)*17;
-    const tailBlue=Math.floor(Math.random()*16)*17;
+    const tailRed=Math.floor(Math.random()*6)*51;
+    const tailGreen=Math.floor(Math.random()*6)*51;
+    const tailBlue=Math.floor(Math.random()*6)*51;
     const tailColor=`rgb(${tailRed},${tailGreen},${tailBlue})`;
 
-    const eyeRed=Math.floor(Math.random()*16)*17;
-    const eyeGreen=Math.floor(Math.random()*16)*17;
-    const eyeBlue=Math.floor(Math.random()*16)*17;
+    const eyeRed=Math.floor(Math.random()*6)*51;
+    const eyeGreen=Math.floor(Math.random()*6)*51;
+    const eyeBlue=Math.floor(Math.random()*6)*51;
     const eyeColor=`rgb(${eyeRed},${eyeGreen},${eyeBlue})`;
 
     const bodySize=Math.floor(Math.random()*3+1);
     const tailSize=Math.floor(Math.random()*3+1);
 
-    const colorBonus=racism(...getRGB(bodyColor))+racism(...getRGB(tailColor))+racism(...getRGB(eyeColor));
-    const speed=(3+tailSize-bodySize)*colorBonus;
-
-    createFish(bodyColor, tailColor, eyeColor, bodySize, tailSize, speed);
+    createFish(bodyColor, tailColor, eyeColor, bodySize, tailSize);
 };
 
 //Creates a random position, orientation, and buoyancy for a fish
@@ -161,7 +162,7 @@ function moveFish(fishID){
 
 //Clears canvas
 function cls(place=ctx){
-    place.clearRect(0, 0, c.width, c.height);
+    place.clearRect(0, 0, place.canvas.width, place.canvas.height);
 };
 
 //Draws all fish in the list
@@ -187,6 +188,9 @@ function animateFishAll(){
     requestAnimationFrame(animateFishAll);
     maybeFloatAll(frame);
     frame++;
+    if (fishes.length>20) {
+        expell();
+    };
 };
 
 //flips the fish's y direction
@@ -202,14 +206,14 @@ function flipFishX(id){
 //flips direction of any fish too close to the edge
 function collision(){
     for(let i = 0; i < fishXYOB.length; i++){
-        if (fishXYOB[i][0]<=fishXYOB[i][5]*25){
+        if (fishXYOB[i][0]<=fishXYOB[i][5]*25 && fishXYOB[i][7]<0){
             flipFishX(i);
-        } else if (fishXYOB[i][0]>=c.width-fishXYOB[i][5]*25){
+        } else if (fishXYOB[i][0]>=c.width-fishXYOB[i][5]*25 && fishXYOB[i][7]>0){
             flipFishX(i);
         };
-        if (fishXYOB[i][1]<=fishXYOB[i][5]*10){
+        if (fishXYOB[i][1]<=fishXYOB[i][5]*10 && fishXYOB[i][8]>0){
             flipFishY(i);
-        } else if (fishXYOB[i][1]>=c.height-fishXYOB[i][5]*10) {
+        } else if (fishXYOB[i][1]>=c.height-fishXYOB[i][5]*10 && fishXYOB[i][8]<0) {
             flipFishY(i);
         };
     };
@@ -248,35 +252,47 @@ function trackAll(x=mouseX,y=mouseY){
     for(let i = 0; i < fishXYOB.length; i++){
         track(i,x,y);
     };
-}
+};
 
 //displays stats of a fish
-function displayFishStats(id){
-    drawFish(130,50,...fishes[id].slice(0,5),1,statctx);
-    document.getElementById("displayFishID").innerHTML = id;
-    document.getElementById("displayFishSpeed").innerHTML = fishes[id][5].toFixed(2);
-}
+function displayFishStats(id,place=statctx){
+    cls(place);
+    drawFish(130,50,...fishes[id].slice(0,5),1,place);
+    const colorBonus=racism(...getRGB(fishes[id][0]))+racism(...getRGB(fishes[id][1]))+racism(...getRGB(fishes[id][2]));
+    const price = colorBonus**fishes[id][3];
+    if (place==statctx){
+        document.getElementById("displayFishID").innerHTML = id;
+        document.getElementById("displayFishSpeed").innerHTML = fishes[id][5].toFixed(2);
+        document.getElementById("displayFishPriceStat").innerHTML = price.toFixed(2);
+
+    } else if (place==sellctx){
+        document.getElementById("displaySaleFishID").innerHTML = id;
+        document.getElementById("displayFishPrice").innerHTML = price.toFixed(2);
+    };
+};
 
 //cycles fish displayed stat forward
-function displayNextFishStats(){
-    cls(statctx);
-    currentShownFish++
-    if (currentShownFish==fishes.length){currentShownFish=0};
-    displayFishStats(currentShownFish);
-}
+function displayNextFishStats(place=statctx,currentFish=currentShownFish){
+    currentFish++
+    if (currentFish==fishes.length){currentFish=0};
+    displayFishStats(currentFish,place);
+    return currentFish;
+};
 
 //cycles fish displayed stat backward
-function displayLastFishStats(){
-    cls(statctx);
-    if (currentShownFish==0){currentShownFish=fishes.length};
-    currentShownFish--
-    displayFishStats(currentShownFish);
-}
+function displayLastFishStats(place=statctx,currentFish=currentShownFish){
+    if (currentFish==0){currentFish=fishes.length};
+    currentFish--
+    displayFishStats(currentFish,place);
+    return currentFish;
+};
+
+
 
 //displays the two fish to be involved
 function prospectiveWedding(bride, groom){
     cls(churchctx);
-    drawFish(200-fishes[bride][3]*25-01,50,...fishes[bride].slice(0,5),1,churchctx);
+    drawFish(200-fishes[bride][3]*25-10,50,...fishes[bride].slice(0,5),1,churchctx);
     
     if (bride!=groom){
         drawHeart(200,30);
@@ -338,9 +354,6 @@ function prospectiveWedding(bride, groom){
     churchctx.lineTo(veilrx,veilry);
     churchctx.lineTo(veilrx+veils*2,veilry+veils*6);
     churchctx.fill();
-
-
-
 };
 
 //AI gave me a little heart  for my wedding:
@@ -366,31 +379,32 @@ function drawHeart(x,y,size=1,color="red",place=churchctx){
     place.fill();
 }
 
-
-
+//Creates babies from two parents
 function birth(bride, groom){
 
-    if ((bride==groom || !fishes[bride] || !fishes[groom])){
+    if ((bride==groom || !fishes[bride] || !fishes[groom]) || dollars<5){
         return;
     };
 
+    dollars-=5;
+    updateBalance();
     const numberOfKids=fishes[bride][3]+fishes[groom][3];
 
     const dbBodyColor=[
-        Math.round((getRGB(fishes[bride][0])[0]+getRGB(fishes[groom][0])[0])/34)*17,
-        Math.round((getRGB(fishes[bride][0])[1]+getRGB(fishes[groom][0])[1])/34)*17,
-        Math.round((getRGB(fishes[bride][0])[2]+getRGB(fishes[groom][0])[2])/34)*17];
+        Math.round((getRGB(fishes[bride][0])[0]+getRGB(fishes[groom][0])[0])/102)*51,
+        Math.round((getRGB(fishes[bride][0])[1]+getRGB(fishes[groom][0])[1])/102)*51,
+        Math.round((getRGB(fishes[bride][0])[2]+getRGB(fishes[groom][0])[2])/102)*51];
 
 
     const dbTailColor=[
-        Math.round((getRGB(fishes[bride][1])[0]+getRGB(fishes[groom][1])[0])/34)*17,
-        Math.round((getRGB(fishes[bride][1])[1]+getRGB(fishes[groom][1])[1])/34)*17,
-        Math.round((getRGB(fishes[bride][1])[2]+getRGB(fishes[groom][1])[2])/34)*17];
+        Math.round((getRGB(fishes[bride][1])[0]+getRGB(fishes[groom][1])[0])/102)*51,
+        Math.round((getRGB(fishes[bride][1])[1]+getRGB(fishes[groom][1])[1])/102)*51,
+        Math.round((getRGB(fishes[bride][1])[2]+getRGB(fishes[groom][1])[2])/102)*51];
     
     const dbEyeColor=[
-        Math.round((getRGB(fishes[bride][2])[0]+getRGB(fishes[groom][2])[0])/34)*17,
-        Math.round((getRGB(fishes[bride][2])[1]+getRGB(fishes[groom][2])[1])/34)*17,
-        Math.round((getRGB(fishes[bride][2])[2]+getRGB(fishes[groom][2])[2])/34)*17];
+        Math.round((getRGB(fishes[bride][2])[0]+getRGB(fishes[groom][2])[0])/102)*51,
+        Math.round((getRGB(fishes[bride][2])[1]+getRGB(fishes[groom][2])[1])/102)*51,
+        Math.round((getRGB(fishes[bride][2])[2]+getRGB(fishes[groom][2])[2])/102)*51];
     
     const dbBodySize=Math.round((fishes[bride][3]+fishes[groom][3])/2);
 
@@ -404,57 +418,40 @@ function birth(bride, groom){
         var TailColor=[];
         var EyeColor=[];
 
-        var mutatecYN = Math.floor(Math.random()+0.2);
-        var mutatecD = Math.floor((Math.random()*2))*2-1;
-        var mutatec=mutatecYN*mutatecD;
-        BodyColor[0]=Math.max(0,Math.min(255,dbBodyColor[0]+17*mutatec));
-        var mutatecYN = Math.floor(Math.random()+0.2);
-        var mutatecD = Math.floor((Math.random()*2))*2-1;
-        var mutatec=mutatecYN*mutatecD;
-        BodyColor[1]=Math.max(0,Math.min(255,dbBodyColor[1]+17*mutatec));
-        var mutatecYN = Math.floor(Math.random()+0.2);
-        var mutatecD = Math.floor((Math.random()*2))*2-1;
-        var mutatec=mutatecYN*mutatecD;
-        BodyColor[2]=Math.max(0,Math.min(255,dbBodyColor[2]+17*mutatec));
+        var mutate=Math.round((Math.random()*2.5-1.25)**3)
+        BodyColor[0]=Math.max(0,Math.min(255,dbBodyColor[0]+51*mutate));
+        var mutate=Math.round((Math.random()*2.5-1.25)**3)
+        BodyColor[1]=Math.max(0,Math.min(255,dbBodyColor[1]+51*mutate));
+        var mutate=Math.round((Math.random()*2.5-1.25)**3)
+        BodyColor[2]=Math.max(0,Math.min(255,dbBodyColor[2]+51*mutate));
         BodyColor = `rgb(${BodyColor.join(",")})`;
 
-        var mutatecYN = Math.floor(Math.random()+0.2);
-        var mutatecD = Math.floor((Math.random()*2))*2-1;
-        var mutatec=mutatecYN*mutatecD;
-        TailColor[0]=Math.max(0,Math.min(255,dbTailColor[0]+17*mutatec));
-        var mutatecYN = Math.floor(Math.random()+0.2);
-        var mutatecD = Math.floor((Math.random()*2))*2-1;
-        var mutatec=mutatecYN*mutatecD;
-        TailColor[1]=Math.max(0,Math.min(255,dbTailColor[1]+17*mutatec));
-        var mutatecYN = Math.floor(Math.random()+0.2);
-        var mutatecD = Math.floor((Math.random()*2))*2-1;
-        var mutatec=mutatecYN*mutatecD;
-        TailColor[2]=Math.max(0,Math.min(255,dbTailColor[2]+17*mutatec));
+        var mutate=Math.round((Math.random()*2.5-1.25)**3)
+        TailColor[0]=Math.max(0,Math.min(255,dbTailColor[0]+51*mutate));
+        var mutate=Math.round((Math.random()*2.5-1.25)**3)
+        TailColor[1]=Math.max(0,Math.min(255,dbTailColor[1]+51*mutate));
+        var mutate=Math.round((Math.random()*2.5-1.25)**3)
+        TailColor[2]=Math.max(0,Math.min(255,dbTailColor[2]+51*mutate));
         TailColor = `rgb(${TailColor.join(",")})`;
 
-        var mutatecYN = Math.floor(Math.random()+0.2);
-        var mutatecD = Math.floor((Math.random()*2))*2-1;
-        var mutatec=mutatecYN*mutatecD;
-        EyeColor[0]=Math.max(0,Math.min(255,dbEyeColor[0]+17*mutatec));
-        var mutatecYN = Math.floor(Math.random()+0.2);
-        var mutatecD = Math.floor((Math.random()*2))*2-1;
-        var mutatec=mutatecYN*mutatecD;
-        EyeColor[1]=Math.max(0,Math.min(255,dbEyeColor[1]+17*mutatec));
-        var mutatecYN = Math.floor(Math.random()+0.2);
-        var mutatecD = Math.floor((Math.random()*2))*2-1;
-        var mutatec=mutatecYN*mutatecD;
-        EyeColor[2]=Math.max(0,Math.min(255,dbEyeColor[2]+17*mutatec));
+        var mutate=Math.round((Math.random()*2.5-1.25)**3)
+        EyeColor[0]=Math.max(0,Math.min(255,dbEyeColor[0]+51*mutate));
+        var mutate=Math.round((Math.random()*2.5-1.25)**3)
+        EyeColor[1]=Math.max(0,Math.min(255,dbEyeColor[1]+51*mutate));
+        var mutate=Math.round((Math.random()*2.5-1.25)**3)
+        EyeColor[2]=Math.max(0,Math.min(255,dbEyeColor[2]+51*mutate));
         EyeColor = `rgb(${EyeColor.join(",")})`;
 
-        var mutatecYN = Math.floor(Math.random()+0.05);
-        var mutatecD = Math.floor((Math.random()*2))*2-1;
-        var mutatec=mutatecYN*mutatecD;
-        var bodySize=Math.min(3,(Math.max(1,dbBodySize+mutatec)));
 
-        var mutatecYN = Math.floor(Math.random()+0.05);
+        var mutatecYN = Math.floor(Math.random()+0.1);
         var mutatecD = Math.floor((Math.random()*2))*2-1;
-        var mutatec=mutatecYN*mutatecD;
-        var tailSize=Math.min(3,(Math.max(1,dbTailSize+mutatec)));
+        var mutate=mutatecYN*mutatecD;
+        var bodySize=Math.min(3,(Math.max(1,dbBodySize+mutate)));
+
+        var mutatecYN = Math.floor(Math.random()+0.1);
+        var mutatecD = Math.floor((Math.random()*2))*2-1;
+        var mutate=mutatecYN*mutatecD;
+        var tailSize=Math.min(3,(Math.max(1,dbTailSize+mutate)));
 
         createFish(BodyColor, TailColor, EyeColor, bodySize, tailSize);
     };
@@ -464,7 +461,36 @@ function birth(bride, groom){
     };
 };
 
+function expell(){
+    window.alert("Your tank became too overcrowded and some escaped.")
+    fishes=fishes.slice(0,20);
+    fishXYOB=fishXYOB.slice(0,20);
+    fishIndex=fishes.length;
+};
 
+function sell(id){
+    if(!fishes[id] || fishes.length<=1){
+        return;
+    };
+
+    const colorBonus=racism(...getRGB(fishes[id][0]))+racism(...getRGB(fishes[id][1]))+racism(...getRGB(fishes[id][2]));
+    var price = colorBonus**fishes[id][3];
+
+    fishes.splice(id,1);
+    fishXYOB.splice(id,1);
+    fishIndex=fishes.length;
+
+    dollars += price;
+
+    displayFishStats(id,sellctx);
+    displayFishStats(id);
+    updateBalance();
+};
+
+function updateBalance(){
+    document.getElementById("balance").innerHTML=dollars.toFixed(2);
+    document.getElementById("balanceAtChurch").innerHTML=dollars.toFixed(2);
+};
 
 createFishRNG();
 createFishRNG();
@@ -478,6 +504,8 @@ for(let i = 0; i < fishes.length; i++){
 
 
 displayFishStats(0);
+displayFishStats(0,sellctx);
+updateBalance();
 
 animateFishAll();
 

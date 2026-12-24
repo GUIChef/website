@@ -46,9 +46,12 @@
   background-color: aqua;
 }
 
-.normalFish {
+.section {
   display: flex;
   align-items: flex-start;
+}
+
+.normalFish {
   gap: 20px;
   border: 5px solid black;
   background-color: rgb(232,168,168);
